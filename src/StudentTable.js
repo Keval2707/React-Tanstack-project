@@ -1,6 +1,7 @@
 import { useFilter } from "./hooks/useFilter";
 import { FilterPanel } from "./component/FilterPanel";
 import { useDeleteUser } from "./hooks/useDeleteUser";
+import { FaChevronLeft } from "react-icons/fa6";
 import { IoSearchSharp } from "react-icons/io5";
 import { useGetUserList } from "./hooks/useGetUserList";
 import { Link, useNavigate } from "react-router-dom";
@@ -29,6 +30,9 @@ export const StudentTable = () => {
     direction: "default",
   });
 
+  const [searchTerm, setSearchTerm] = useState("");
+  const [showSearch, setShowSearch] = useState(false);
+
   const handleView = (id) => {
     navigate(`/student/view/${id}`);
   };
@@ -43,12 +47,23 @@ export const StudentTable = () => {
     }
   };
 
+  // Apply search filtering
   useEffect(() => {
-    if (filteredData) {
-      setSortedData([...filteredData]);
-      setSortConfig({ key: null, direction: "default" });
+    let results = filteredData || [];
+
+    if (searchTerm !== "") {
+      results = results.filter((entry) =>
+        Object.values(entry).some(
+          (val) =>
+            typeof val === "string" &&
+            val.toLowerCase().includes(searchTerm.toLowerCase())
+        )
+      );
     }
-  }, [filteredData]);
+
+    setSortedData(results);
+    setSortConfig({ key: null, direction: "default" });
+  }, [searchTerm, filteredData]);
 
   const handleSort = (key) => {
     let direction = "asc";
@@ -82,10 +97,6 @@ export const StudentTable = () => {
     setSortConfig({ key, direction });
   };
 
-  const handleSearch = () => {
-    navigate(`/student/search`);
-  };
-
   const iconRenderer = {
     asc: <FaArrowUp />,
     desc: <FaArrowDown />,
@@ -96,6 +107,11 @@ export const StudentTable = () => {
     if (sortConfig.key === columnKey) {
       return iconRenderer[sortConfig.direction];
     }
+  };
+
+  const clearAllSearchAndFilters = () => {
+    setSearchTerm("");
+    clearFilters();
   };
 
   if (isLoading) {
@@ -120,17 +136,47 @@ export const StudentTable = () => {
           hasActiveFilters={hasActiveFilters}
         />
 
-        <div className="table-container">
-          <div className="button-container">
-            <Link to="/student/create" className="btn btn-add">
-              Add new Students
-            </Link>
+        {/* Button to toggle search input */}
+        <div className="button-container" style={{ marginBottom: "10px" }}>
+          <Link to="/student/create" className="btn btn-add">
+            Add new Students
+          </Link>
 
-            <button className="btn btn-search" onClick={handleSearch}>
-              <IoSearchSharp />
-            </button>
+          <button
+            className="btn btn-search"
+            onClick={() => setShowSearch((prev) => !prev)}
+            title="Search"
+          >
+            {showSearch ? <FaChevronLeft /> : <IoSearchSharp />}
+          </button>
+        </div>
+
+        {/* Search bar (only visible when showSearch is true) */}
+        {showSearch && (
+          <div className="search-container" style={{ marginBottom: "20px" }}>
+            <input
+              type="text"
+              name="search"
+              id="search"
+              placeholder="Search across all fields..."
+              className="search-input"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+
+            {(searchTerm || hasActiveFilters) && (
+              <button
+                className="btn btn-clear-all"
+                onClick={clearAllSearchAndFilters}
+                style={{ marginLeft: "10px" }}
+              >
+                Clear All
+              </button>
+            )}
           </div>
+        )}
 
+        <div className="table-container">
           <table>
             <thead>
               <tr>
@@ -196,8 +242,8 @@ export const StudentTable = () => {
               ) : (
                 <tr>
                   <td colSpan="5">
-                    {hasActiveFilters
-                      ? "No records match your filters"
+                    {hasActiveFilters || searchTerm
+                      ? "No records match your search criteria"
                       : "No Records Found"}
                   </td>
                 </tr>
