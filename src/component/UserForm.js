@@ -15,14 +15,14 @@ export const UserForm = ({
           <div className="form-group">
             <label htmlFor="id">ID:</label>
             <input
-              id="id"
-              required
-              name="id"
               type="text"
+              id="id"
+              name="id"
+              required
               value={user.id}
+              onMouseDown={() => setValidate(true)}
               onChange={handleChange}
               readOnly={isNewStudent}
-              onMouseDown={() => setValidate(true)}
             />
 
             {user.id.length === 0 && validate && (
@@ -35,14 +35,14 @@ export const UserForm = ({
           <label htmlFor="name">Name:</label>
 
           <input
-            required
-            id="name"
             type="text"
+            id="name"
             name="name"
-            value={user.name}
             autoComplete="name"
-            onChange={handleChange}
+            required
+            value={user.name}
             onMouseDown={() => setValidate(true)}
+            onChange={handleChange}
           />
 
           {user.name.length === 0 && validate && (
@@ -54,13 +54,13 @@ export const UserForm = ({
           <label htmlFor="place">Place:</label>
 
           <input
-            required
-            id="place"
             type="text"
+            id="place"
             name="place"
+            required
             value={user.place}
-            onChange={handleChange}
             onMouseDown={() => setValidate(true)}
+            onChange={handleChange}
           />
 
           {user.place.length === 0 && validate && (
@@ -72,14 +72,14 @@ export const UserForm = ({
           <label htmlFor="phone">Phone:</label>
 
           <input
-            required
-            id="phone"
             type="text"
+            id="phone"
             name="phone"
-            value={user.phone}
             autoComplete="phone"
-            onChange={handleChange}
+            required
+            value={user.phone}
             onMouseDown={() => setValidate(true)}
+            onChange={handleChange}
           />
 
           {user.phone.length === 0 && validate && (

@@ -66,8 +66,8 @@ export const SearchStudent = () => {
   };
 
   const clearAllSearchAndFilters = () => {
-    clearFilters();
     setSearchTerm("");
+    clearFilters();
   };
 
   if (isLoading) {
@@ -96,12 +96,12 @@ export const SearchStudent = () => {
         <div className="search-container" style={{ marginBottom: "20px" }}>
           <input
             type="text"
-            id="search"
             name="search"
-            value={searchTerm}
-            className="search-input"
-            onChange={(e) => setSearchTerm(e.target.value)}
+            id="search"
             placeholder="Additional search across all fields..."
+            className="search-input"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
           />
 
           <button className="btn btn-search" onClick={handleBack}>

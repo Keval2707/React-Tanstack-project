@@ -1,7 +1,7 @@
+import axios from "axios";
 import { userKeys } from "./useStudentMethods";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import axios from "axios";
 
 export const useEditUser = (studentid) => {
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ export const useEditUser = (studentid) => {
 
       return response.data;
     },
-
+ 
     onSuccess: () => {
       alert("Data Updated Successfully!");
       navigate("/");

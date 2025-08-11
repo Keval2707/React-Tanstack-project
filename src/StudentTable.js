@@ -24,13 +24,14 @@ export const StudentTable = () => {
     hasActiveFilters,
   } = useFilter(data);
 
-  const [searchTerm, setSearchTerm] = useState("");
   const [sortedData, setSortedData] = useState([]);
-  const [showSearch, setShowSearch] = useState(false);
   const [sortConfig, setSortConfig] = useState({
     key: null,
     direction: "default",
   });
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [showSearch, setShowSearch] = useState(false);
 
   const handleView = (id) => {
     navigate(`/student/view/${id}`);
@@ -46,6 +47,7 @@ export const StudentTable = () => {
     }
   };
 
+  // Apply search filtering
   useEffect(() => {
     let results = filteredData || [];
 
@@ -134,6 +136,7 @@ export const StudentTable = () => {
           hasActiveFilters={hasActiveFilters}
         />
 
+        {/* Button to toggle search input */}
         <div className="button-container" style={{ marginBottom: "10px" }}>
           <Link to="/student/create" className="btn btn-add">
             Add new Students
@@ -148,15 +151,16 @@ export const StudentTable = () => {
           </button>
         </div>
 
+        {/* Search bar (only visible when showSearch is true) */}
         {showSearch && (
           <div className="search-container" style={{ marginBottom: "20px" }}>
             <input
               type="text"
-              id="search"
               name="search"
-              value={searchTerm}
-              className="search-input"
+              id="search"
               placeholder="Search across all fields..."
+              className="search-input"
+              value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
 

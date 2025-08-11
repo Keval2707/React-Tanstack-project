@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 
 export const EditStudent = () => {
   const { studentid } = useParams();
-
   const [validate, setValidate] = useState(false);
   const [user, setUser] = useState({
     id: "",
@@ -30,7 +29,7 @@ export const EditStudent = () => {
       </div>
     );
   }
-
+ 
   const handleSubmit = (e) => {
     e.preventDefault();
     setValidate(true);

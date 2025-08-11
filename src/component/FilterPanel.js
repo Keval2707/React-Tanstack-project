@@ -26,11 +26,8 @@ export const FilterPanel = ({
       <div className="filter-header">
         <button className="filter-toggle-btn" onClick={toggleExpanded}>
           <FaFilter />
-
           <span>Filters</span>
-          
           {isExpanded ? <FaChevronUp /> : <FaChevronDown />}
-
           {hasActiveFilters && <span className="filter-count-badge">●</span>}
         </button>
 
@@ -59,12 +56,12 @@ export const FilterPanel = ({
               <label htmlFor="filter-name">Name:</label>
 
               <input
-                type="text"
                 id="filter-name"
-                value={filters.name}
-                className="filter-input"
+                type="text"
                 placeholder="Search by name..."
+                value={filters.name}
                 onChange={(e) => updateFilter("name", e.target.value)}
+                className="filter-input"
               />
 
               {filters.name && (
@@ -82,12 +79,12 @@ export const FilterPanel = ({
 
               <div className="filter-dropdown-container">
                 <input
-                  type="text"
                   id="filter-place"
-                  value={filters.place}
+                  type="text"
                   placeholder="Search by place..."
-                  onFocus={() => setShowPlaceDropdown(true)}
+                  value={filters.place}
                   onChange={(e) => updateFilter("place", e.target.value)}
+                  onFocus={() => setShowPlaceDropdown(true)}
                   className="filter-input"
                 />
 
@@ -134,12 +131,12 @@ export const FilterPanel = ({
               <label htmlFor="filter-phone">Phone:</label>
 
               <input
-                type="text"
                 id="filter-phone"
-                value={filters.phone}
-                className="filter-input"
+                type="text"
                 placeholder="Search by phone..."
+                value={filters.phone}
                 onChange={(e) => updateFilter("phone", e.target.value)}
+                className="filter-input"
               />
 
               {filters.phone && (
