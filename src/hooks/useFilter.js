@@ -32,20 +32,16 @@ export const useFilter = (data = []) => {
       if (
         filters.name &&
         !item.name.toLowerCase().includes(filters.name.toLowerCase())
-      ) {
+      )
         return false;
-      }
 
       if (
         filters.place &&
         !item.place.toLowerCase().includes(filters.place.toLowerCase())
-      ) {
+      )
         return false;
-      }
 
-      if (filters.phone && !item.phone.includes(filters.phone)) {
-        return false;
-      }
+      if (filters.phone && !item.phone.includes(filters.phone)) return false;
 
       return true;
     });

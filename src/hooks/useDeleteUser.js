@@ -1,6 +1,6 @@
-import axios from "axios";
 import { userKeys } from "./useStudentMethods";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import axios from "axios";
 
 export const useDeleteUser = (studentid) => {
   const queryClient = useQueryClient();

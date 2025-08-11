@@ -48,26 +48,11 @@ export const CreateStudent = () => {
       <UserForm
         user={user}
         validate={validate}
+        isNewStudent={true}
         setValidate={setValidate}
         handleChange={handleChange}
         handleSubmit={handleSubmit}
-        isNewStudent={true}
       />
     </div>
   );
 };
- 
-// {/* <button className="btn btn-info" onClick={resetForm}>
-//   Reset
-// </button> */}
-
-// const resetForm = () => {
-//   setUser({
-//     id: "",
-//     name: "",
-//     place: "",
-//     phone: "",
-//   });
-//   setValidate(false);
-//   setError("");
-// };

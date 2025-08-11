@@ -24,7 +24,7 @@ export const ViewDetails = () => {
       </div>
     );
   }
- 
+
   if (!data) {
     return (
       <div className="container">
