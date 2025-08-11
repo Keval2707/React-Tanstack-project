@@ -26,8 +26,11 @@ export const FilterPanel = ({
       <div className="filter-header">
         <button className="filter-toggle-btn" onClick={toggleExpanded}>
           <FaFilter />
+
           <span>Filters</span>
+          
           {isExpanded ? <FaChevronUp /> : <FaChevronDown />}
+
           {hasActiveFilters && <span className="filter-count-badge">●</span>}
         </button>
 
@@ -56,12 +59,12 @@ export const FilterPanel = ({
               <label htmlFor="filter-name">Name:</label>
 
               <input
-                id="filter-name"
                 type="text"
-                placeholder="Search by name..."
+                id="filter-name"
                 value={filters.name}
-                onChange={(e) => updateFilter("name", e.target.value)}
                 className="filter-input"
+                placeholder="Search by name..."
+                onChange={(e) => updateFilter("name", e.target.value)}
               />
 
               {filters.name && (
@@ -79,12 +82,12 @@ export const FilterPanel = ({
 
               <div className="filter-dropdown-container">
                 <input
-                  id="filter-place"
                   type="text"
-                  placeholder="Search by place..."
+                  id="filter-place"
                   value={filters.place}
-                  onChange={(e) => updateFilter("place", e.target.value)}
+                  placeholder="Search by place..."
                   onFocus={() => setShowPlaceDropdown(true)}
+                  onChange={(e) => updateFilter("place", e.target.value)}
                   className="filter-input"
                 />
 
@@ -131,12 +134,12 @@ export const FilterPanel = ({
               <label htmlFor="filter-phone">Phone:</label>
 
               <input
-                id="filter-phone"
                 type="text"
-                placeholder="Search by phone..."
+                id="filter-phone"
                 value={filters.phone}
-                onChange={(e) => updateFilter("phone", e.target.value)}
                 className="filter-input"
+                placeholder="Search by phone..."
+                onChange={(e) => updateFilter("phone", e.target.value)}
               />
 
               {filters.phone && (
