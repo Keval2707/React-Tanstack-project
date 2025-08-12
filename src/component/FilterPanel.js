@@ -85,10 +85,10 @@ export const FilterPanel = ({
                   type="text"
                   id="filter-place"
                   value={filters.place}
+                  className="filter-input"
                   placeholder="Search by place..."
                   onFocus={() => setShowPlaceDropdown(true)}
                   onChange={(e) => updateFilter("place", e.target.value)}
-                  className="filter-input"
                 />
 
                 <button

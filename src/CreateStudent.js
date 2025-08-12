@@ -56,18 +56,3 @@ export const CreateStudent = () => {
     </div>
   );
 };
- 
-// {/* <button className="btn btn-info" onClick={resetForm}>
-//   Reset
-// </button> */}
-
-// const resetForm = () => {
-//   setUser({
-//     id: "",
-//     name: "",
-//     place: "",
-//     phone: "",
-//   });
-//   setValidate(false);
-//   setError("");
-// };
