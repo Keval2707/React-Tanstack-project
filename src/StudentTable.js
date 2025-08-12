@@ -155,12 +155,12 @@ export const StudentTable = () => {
         {showSearch && (
           <div className="search-container" style={{ marginBottom: "20px" }}>
             <input
+              id="search"
               type="text"
               name="search"
-              id="search"
-              placeholder="Search across all fields..."
-              className="search-input"
               value={searchTerm}
+              className="search-input"
+              placeholder="Search across all fields..."
               onChange={(e) => setSearchTerm(e.target.value)}
             />
 
