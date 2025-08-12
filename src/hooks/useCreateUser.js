@@ -10,8 +10,8 @@ export const useCreateUser = () => {
     mutationKey: userKeys.createUser(),
 
     mutationFn: async (userData) => {
-      console.log("🚀 Starting mutation with key:", userKeys.createUser());
       console.log("📝 User data:", userData);
+      console.log("🚀 Starting mutation with key:", userKeys.createUser());
 
       const response = await axios.post(
         "http://localhost:8000/student",

@@ -3,11 +3,11 @@ import { ViewDetails } from "./ViewDetails";
 import { EditStudent } from "./EditStudent";
 import { StudentTable } from "./StudentTable";
 import { CreateStudent } from "./CreateStudent";
+import { SearchStudent } from "./SearchStudent";
 import { RouterProvider } from "react-router";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { createBrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { SearchStudent } from "./SearchStudent";
 
 const router = createBrowserRouter([
   {

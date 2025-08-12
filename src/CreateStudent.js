@@ -48,10 +48,10 @@ export const CreateStudent = () => {
       <UserForm
         user={user}
         validate={validate}
+        isNewStudent={true}
         setValidate={setValidate}
         handleChange={handleChange}
         handleSubmit={handleSubmit}
-        isNewStudent={true}
       />
     </div>
   );

@@ -217,22 +217,22 @@ export const StudentTable = () => {
                     <td>{item.phone}</td>
                     <td>
                       <button
-                        onClick={() => handleView(item.id)}
                         className="btn btn-info"
+                        onClick={() => handleView(item.id)}
                       >
                         View
                       </button>
 
                       <button
-                        onClick={() => handleEdit(item.id)}
                         className="btn btn-primary"
+                        onClick={() => handleEdit(item.id)}
                       >
                         Edit
                       </button>
 
                       <button
-                        onClick={() => handleDelete(item.id)}
                         className="btn btn-danger"
+                        onClick={() => handleDelete(item.id)}
                       >
                         Delete
                       </button>

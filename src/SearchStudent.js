@@ -96,12 +96,12 @@ export const SearchStudent = () => {
         <div className="search-container" style={{ marginBottom: "20px" }}>
           <input
             type="text"
-            name="search"
             id="search"
-            placeholder="Additional search across all fields..."
-            className="search-input"
+            name="search"
             value={searchTerm}
+            className="search-input"
             onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Additional search across all fields..."
           />
 
           <button className="btn btn-search" onClick={handleBack}>
